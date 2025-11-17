@@ -1,0 +1,24 @@
+{
+  "name": "typescript",
+  "version": "1.0.0",
+  "description": "Репозиторій для робіт з дисципліни TypeScript студентки Лапуцької Валерії групи ПД-41",
+  "main": "index.js",
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ValeriiaLaputskaa/TypeScript.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ValeriiaLaputskaa/TypeScript/issues"
+  },
+  "homepage": "https://github.com/ValeriiaLaputskaa/TypeScript#readme"
+}
