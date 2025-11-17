@@ -1,3 +1,7 @@
+/* --- 1. Імпорт шрифту --- */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap');
+
+/* --- 2. Базові стилі --- */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -5,10 +9,13 @@
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Lato', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     line-height: 1.6;
-    background-color: #f4f4f4;
-    color: #333;
+    /* Світлий бежевий фон */
+    background-color: #F8F5F1; /* Light Beige */
+    /* Темний коричневий для основного тексту */
+    color: #4A3C32; /* Dark Brown */
+    transition: background-color 0.3s ease;
 }
 
 .container {
@@ -17,51 +24,81 @@ body {
     padding: 0 20px;
 }
 
+/* --- 3. Хедер та Футер --- */
 header {
-    background: #333;
+    /* Середній коричневий для хедера */
+    background: #6D4C41; /* Medium Brown */
     color: #fff;
-    padding: 20px;
+    padding: 25px 20px;
     text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 header h1 {
-    margin-bottom: 10px;
+    margin-bottom: 15px;
+    font-weight: 300;
+}
+
+/* Стилізуємо кнопку в хедері */
+#openModalBtn {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#openModalBtn:hover {
+    background: #fff;
+    color: #6D4C41; /* Повертаємо колір хедера при наведенні */
 }
 
 footer {
     text-align: center;
-    padding: 20px;
-    background: #333;
+    padding: 25px;
+    /* Той же середній коричневий */
+    background: #6D4C41;
     color: #fff;
     margin-top: 30px;
 }
 
+/* --- 4. Секції ("Картки") --- */
 section {
-    background: #fff;
-    padding: 25px;
-    margin-bottom: 20px;
+    background: #ffffff;
+    padding: 30px;
+    margin-bottom: 25px;
     border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    /* М'яка тінь */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
 
 h2 {
-    margin-bottom: 15px;
-    color: #007bff;
+    margin-bottom: 20px;
+    /* Акцентний світліший коричневий */
+    color: #8D6E63; /* Light Brown Accent */
+    font-weight: 700;
 }
 
+/* --- 5. Пости --- */
 #posts-container .post {
-    border: 1px solid #ddd;
+    border: 1px solid #E0DEDC; /* Дуже світлий сіро-бежевий */
     border-radius: 5px;
-    padding: 15px;
+    padding: 20px;
     margin-bottom: 15px;
-    background: #fafafa;
+    background: #FFFCF9; /* Майже білий, але з теплим відтінком */
 }
 
 #posts-container .post h3 {
     margin-bottom: 5px;
-    color: #333;
+    color: #4A3C32; /* Основний темний текст */
+    font-size: 1.2rem;
 }
 
+/* --- 6. Модальне вікно --- */
 .modal {
     display: none;
     position: fixed;
@@ -82,12 +119,13 @@ h2 {
     background-color: #fefefe;
     margin: 15% auto;
     padding: 30px;
-    border: 1px solid #888;
-    width: 80%;
-    max-width: 600px;
+    border: none;
+    width: 90%;
+    max-width: 500px;
     border-radius: 8px;
     position: relative;
     animation: fadeIn 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
 }
 
 .close-btn {
@@ -98,21 +136,25 @@ h2 {
     font-size: 28px;
     font-weight: bold;
     cursor: pointer;
+    transition: color 0.3s ease;
 }
 
 .close-btn:hover {
-    color: #000;
+    color: #4A3C32; /* Темний коричневий */
 }
 
+/* --- 7. Анімація скролу --- */
 #scroll-animation-box {
     text-align: center;
     padding: 50px;
-    background: #007bff;
+    /* Темніший, насичений коричневий */
+    background: #8D6E63; /* Light Brown Accent */
     color: white;
     border-radius: 8px;
     opacity: 0;
     transform: translateY(30px);
     transition: opacity 0.5s ease, transform 0.5s ease;
+    box-shadow: 0 4px 10px rgba(141, 110, 99, 0.4); /* Тінь під колір фону */
 }
 
 #scroll-animation-box.is-visible {
@@ -120,8 +162,9 @@ h2 {
     transform: translateY(0);
 }
 
+/* --- 8. Кнопка "Нагору" --- */
 #scrollTopBtn {
-    display: none; 
+    display: none;
     position: fixed;
     bottom: 20px;
     right: 30px;
@@ -129,13 +172,16 @@ h2 {
     font-size: 18px;
     border: none;
     outline: none;
-    background-color: #007bff;
+    /* Акцентний коричневий */
+    background-color: #A1887F; /* Muted Brown */
     color: white;
     cursor: pointer;
     padding: 15px;
     border-radius: 50%;
     width: 50px;
     height: 50px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 #scrollTopBtn.is-visible {
@@ -143,10 +189,12 @@ h2 {
 }
 
 #scrollTopBtn:hover {
-    background-color: #0056b3;
+    /* Темніший відтінок при наведенні */
+    background-color: #795548; /* Darker Brown */
+    transform: scale(1.05);
 }
 
 @keyframes fadeIn {
-    from {opacity: 0; transform: scale(0.9);}
+    from {opacity: 0; transform: scale(0.95);}
     to {opacity: 1; transform: scale(1);}
 }
